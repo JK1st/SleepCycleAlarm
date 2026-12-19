@@ -1,0 +1,410 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* SleepModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000001 /* SleepModels.swift */; };
+		A10000020000000000000001 /* SleepCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000001 /* SleepCalculator.swift */; };
+		A10000030000000000000001 /* SleepStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000030000000000000001 /* SleepStore.swift */; };
+		A10000090000000000000001 /* NativeAlarmManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000E0000000000000001 /* NativeAlarmManager.swift */; };
+		A10000100000000000000001 /* gentle_chime.caf in Resources */ = {isa = PBXBuildFile; fileRef = B10000100000000000000001 /* gentle_chime.caf */; };
+		A10000110000000000000001 /* singing_bowl.caf in Resources */ = {isa = PBXBuildFile; fileRef = B10000110000000000000001 /* singing_bowl.caf */; };
+		A10000120000000000000001 /* classic_pulse.caf in Resources */ = {isa = PBXBuildFile; fileRef = B10000120000000000000001 /* classic_pulse.caf */; };
+		A10000130000000000000001 /* silk_inspired.caf in Resources */ = {isa = PBXBuildFile; fileRef = B10000130000000000000001 /* silk_inspired.caf */; };
+		A10000140000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000140000000000000001 /* Assets.xcassets */; };
+		A10000040000000000000001 /* SleepCycleAlarmApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000040000000000000001 /* SleepCycleAlarmApp.swift */; };
+		A10000050000000000000001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000050000000000000001 /* ContentView.swift */; };
+		A10000060000000000000001 /* WeekdayScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000060000000000000001 /* WeekdayScheduleView.swift */; };
+		A10000070000000000000001 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000070000000000000001 /* SettingsView.swift */; };
+		A10000080000000000000001 /* ShortcutBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000080000000000000001 /* ShortcutBridge.swift */; };
+		A20000010000000000000001 /* SleepModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000001 /* SleepModels.swift */; };
+		A20000020000000000000001 /* SleepCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000001 /* SleepCalculator.swift */; };
+		A20000030000000000000001 /* SleepStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000030000000000000001 /* SleepStore.swift */; };
+		A20000060000000000000001 /* NativeAlarmManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000E0000000000000001 /* NativeAlarmManager.swift */; };
+		A20000040000000000000001 /* SleepWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000090000000000000001 /* SleepWidget.swift */; };
+		A20000050000000000000001 /* SleepWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C10000020000000000000001 /* SleepWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D10000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F10000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E10000020000000000000001;
+			remoteInfo = SleepWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E20000010000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A20000050000000000000001 /* SleepWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		B10000010000000000000001 /* SleepModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepModels.swift; sourceTree = "<group>"; };
+		B10000020000000000000001 /* SleepCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepCalculator.swift; sourceTree = "<group>"; };
+		B10000030000000000000001 /* SleepStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepStore.swift; sourceTree = "<group>"; };
+		B100000E0000000000000001 /* NativeAlarmManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAlarmManager.swift; sourceTree = "<group>"; };
+		B10000100000000000000001 /* gentle_chime.caf */ = {isa = PBXFileReference; lastKnownFileType = file; name = gentle_chime.caf; path = Sounds/gentle_chime.caf; sourceTree = "<group>"; };
+		B10000110000000000000001 /* singing_bowl.caf */ = {isa = PBXFileReference; lastKnownFileType = file; name = singing_bowl.caf; path = Sounds/singing_bowl.caf; sourceTree = "<group>"; };
+		B10000120000000000000001 /* classic_pulse.caf */ = {isa = PBXFileReference; lastKnownFileType = file; name = classic_pulse.caf; path = Sounds/classic_pulse.caf; sourceTree = "<group>"; };
+		B10000130000000000000001 /* silk_inspired.caf */ = {isa = PBXFileReference; lastKnownFileType = file; name = silk_inspired.caf; path = Sounds/silk_inspired.caf; sourceTree = "<group>"; };
+		B10000140000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B10000040000000000000001 /* SleepCycleAlarmApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepCycleAlarmApp.swift; sourceTree = "<group>"; };
+		B10000050000000000000001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B10000060000000000000001 /* WeekdayScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekdayScheduleView.swift; sourceTree = "<group>"; };
+		B10000070000000000000001 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B10000080000000000000001 /* ShortcutBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutBridge.swift; sourceTree = "<group>"; };
+		B10000090000000000000001 /* SleepWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepWidget.swift; sourceTree = "<group>"; };
+		B100000A0000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B100000B0000000000000001 /* SleepCycleAlarm.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SleepCycleAlarm.entitlements; sourceTree = "<group>"; };
+		B100000C0000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B100000D0000000000000001 /* SleepWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SleepWidget.entitlements; sourceTree = "<group>"; };
+		C10000010000000000000001 /* SleepCycleAlarm.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SleepCycleAlarm.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C10000020000000000000001 /* SleepWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SleepWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		F10000020000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				F10000030000000000000001 /* Shared */,
+				F10000040000000000000001 /* App */,
+				F10000050000000000000001 /* Widget */,
+				F10000060000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F10000030000000000000001 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000001 /* SleepModels.swift */,
+				B10000020000000000000001 /* SleepCalculator.swift */,
+				B10000030000000000000001 /* SleepStore.swift */,
+				B100000E0000000000000001 /* NativeAlarmManager.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		F10000040000000000000001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B10000040000000000000001 /* SleepCycleAlarmApp.swift */,
+				B10000050000000000000001 /* ContentView.swift */,
+				B10000060000000000000001 /* WeekdayScheduleView.swift */,
+				B10000070000000000000001 /* SettingsView.swift */,
+				B10000080000000000000001 /* ShortcutBridge.swift */,
+				B100000A0000000000000001 /* Info.plist */,
+				B100000B0000000000000001 /* SleepCycleAlarm.entitlements */,
+				B10000100000000000000001 /* gentle_chime.caf */,
+				B10000110000000000000001 /* singing_bowl.caf */,
+				B10000120000000000000001 /* classic_pulse.caf */,
+				B10000130000000000000001 /* silk_inspired.caf */,
+				B10000140000000000000001 /* Assets.xcassets */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F10000050000000000000001 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				B10000090000000000000001 /* SleepWidget.swift */,
+				B100000C0000000000000001 /* Info.plist */,
+				B100000D0000000000000001 /* SleepWidget.entitlements */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		F10000060000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C10000010000000000000001 /* SleepCycleAlarm.app */,
+				C10000020000000000000001 /* SleepWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000010000000000000001 /* SleepCycleAlarm */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = G10000020000000000000001 /* Build configuration list for PBXNativeTarget "SleepCycleAlarm" */;
+			buildPhases = (
+				E30000010000000000000001 /* Sources */,
+				E40000010000000000000001 /* Resources */,
+				E20000010000000000000001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D20000010000000000000001 /* PBXTargetDependency */,
+			);
+			name = SleepCycleAlarm;
+			productName = SleepCycleAlarm;
+			productReference = C10000010000000000000001 /* SleepCycleAlarm.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E10000020000000000000001 /* SleepWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = G10000030000000000000001 /* Build configuration list for PBXNativeTarget "SleepWidgetExtension" */;
+			buildPhases = (
+				E30000020000000000000001 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SleepWidgetExtension;
+			productName = SleepWidgetExtension;
+			productReference = C10000020000000000000001 /* SleepWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F10000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = G10000010000000000000001 /* Build configuration list for PBXProject "SleepCycleAlarm" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				en,
+				Base,
+			);
+			mainGroup = F10000020000000000000001;
+			productRefGroup = F10000060000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E10000010000000000000001 /* SleepCycleAlarm */,
+				E10000020000000000000001 /* SleepWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E40000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000100000000000000001 /* gentle_chime.caf in Resources */,
+				A10000110000000000000001 /* singing_bowl.caf in Resources */,
+				A10000120000000000000001 /* classic_pulse.caf in Resources */,
+				A10000130000000000000001 /* silk_inspired.caf in Resources */,
+				A10000140000000000000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E30000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* SleepModels.swift in Sources */,
+				A10000020000000000000001 /* SleepCalculator.swift in Sources */,
+				A10000030000000000000001 /* SleepStore.swift in Sources */,
+				A10000090000000000000001 /* NativeAlarmManager.swift in Sources */,
+				A10000040000000000000001 /* SleepCycleAlarmApp.swift in Sources */,
+				A10000050000000000000001 /* ContentView.swift in Sources */,
+				A10000060000000000000001 /* WeekdayScheduleView.swift in Sources */,
+				A10000070000000000000001 /* SettingsView.swift in Sources */,
+				A10000080000000000000001 /* ShortcutBridge.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E30000020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000010000000000000001 /* SleepModels.swift in Sources */,
+				A20000020000000000000001 /* SleepCalculator.swift in Sources */,
+				A20000030000000000000001 /* SleepStore.swift in Sources */,
+				A20000060000000000000001 /* NativeAlarmManager.swift in Sources */,
+				A20000040000000000000001 /* SleepWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D20000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E10000020000000000000001 /* SleepWidgetExtension */;
+			targetProxy = D10000010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		H10000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		H10000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		H20000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/SleepCycleAlarm.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P4PSN6PZKC;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.julimac.sleepcyclealarm;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		H20000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/SleepCycleAlarm.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P4PSN6PZKC;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.julimac.sleepcyclealarm;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		H30000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/SleepWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P4PSN6PZKC;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.julimac.sleepcyclealarm.SleepWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		H30000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/SleepWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P4PSN6PZKC;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.julimac.sleepcyclealarm.SleepWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		G10000010000000000000001 /* Build configuration list for PBXProject "SleepCycleAlarm" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				H10000010000000000000001 /* Debug */,
+				H10000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		G10000020000000000000001 /* Build configuration list for PBXNativeTarget "SleepCycleAlarm" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				H20000010000000000000001 /* Debug */,
+				H20000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		G10000030000000000000001 /* Build configuration list for PBXNativeTarget "SleepWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				H30000010000000000000001 /* Debug */,
+				H30000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F10000010000000000000001 /* Project object */;
+}
