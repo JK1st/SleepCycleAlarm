@@ -1,5 +1,6 @@
 import WidgetKit
 import SwiftUI
+import AlarmKit
 
 struct SleepEntry: TimelineEntry {
     let date: Date
@@ -32,8 +33,20 @@ struct SleepTimelineProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<SleepEntry>) -> Void) {
         let store = SleepStore()
         let now = Date()
-        let activeWake = store.activeAlarmWakeTime.flatMap { $0 > now ? $0 : nil }
-        let activeMode = activeWake != nil ? (store.activeAlarmMode ?? .sleep) : nil
+        var activeWake = store.activeAlarmWakeTime.flatMap { $0 > now ? $0 : nil }
+        var activeMode = activeWake != nil ? (store.activeAlarmMode ?? .sleep) : nil
+
+        // Fallback: query AlarmKit directly in case App Groups are not shared (e.g. Personal Team)
+        if activeWake == nil, let alarms = try? AlarmManager.shared.alarms {
+            for alarm in alarms {
+                if case .fixed(let fireDate) = alarm.schedule, fireDate > now {
+                    activeWake = fireDate
+                    activeMode = fireDate.timeIntervalSince(now) <= 130 * 60 ? .powerNap : .sleep
+                    break
+                }
+            }
+        }
+
         var entries: [SleepEntry] = []
 
         // Refresh every 15 minutes over the next 3 hours so the displayed wake time stays accurate.
