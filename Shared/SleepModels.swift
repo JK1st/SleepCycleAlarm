@@ -72,6 +72,32 @@ enum AlarmTone: String, CaseIterable, Codable, Identifiable {
     }
 }
 
+enum ActiveAlarmMode: String, Codable, Equatable {
+    case sleep = "Schlaf"
+    case powerNap = "Power-Nap"
+
+    var badgeTitle: String {
+        switch self {
+        case .sleep: return "SCHLAF-WECKER AKTIV"
+        case .powerNap: return "POWER-NAP AKTIV"
+        }
+    }
+
+    var shortLabel: String {
+        switch self {
+        case .sleep: return "Schlaf"
+        case .powerNap: return "Power-Nap"
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .sleep: return "moon.zzz.fill"
+        case .powerNap: return "bolt.fill"
+        }
+    }
+}
+
 /// Adaptive sleep parameters shared between the App and the Widget via App Groups.
 struct SleepParameters: Codable, Equatable {
     /// Estimated time to fall asleep in minutes.

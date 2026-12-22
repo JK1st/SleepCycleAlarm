@@ -41,7 +41,10 @@ struct HomeView: View {
                     }
 
                     if let activeWakeTime = store.activeAlarmWakeTime {
-                        ActiveAlarmHeroCard(wakeTime: activeWakeTime) {
+                        ActiveAlarmHeroCard(
+                            wakeTime: activeWakeTime,
+                            mode: store.activeAlarmMode ?? .sleep
+                        ) {
                             store.deactivateSleepAlarm()
                             WidgetCenter.shared.reloadAllTimelines()
                         }
@@ -99,12 +102,17 @@ struct HomeView: View {
 
 struct ActiveAlarmHeroCard: View {
     let wakeTime: Date
+    let mode: ActiveAlarmMode
     let onCancel: () -> Void
 
     private var formattedTime: String {
         let f = DateFormatter()
         f.dateFormat = "HH:mm"
         return f.string(from: wakeTime)
+    }
+
+    private var accentColor: Color {
+        mode == .powerNap ? .mint : .green
     }
 
     var body: some View {
@@ -115,31 +123,31 @@ struct ActiveAlarmHeroCard: View {
 
             VStack(spacing: 18) {
                 HStack {
-                    Label("WECKER AKTIV", systemImage: "alarm.waves.left.and.right.fill")
+                    Label(mode.badgeTitle, systemImage: mode.systemImage)
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(.green)
+                        .foregroundStyle(accentColor)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
-                        .background(Color.green.opacity(0.2), in: Capsule())
+                        .background(accentColor.opacity(0.2), in: Capsule())
 
                     Spacer()
 
                     Text("in \(hours)h \(String(format: "%02d", mins))m")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.green)
+                        .foregroundStyle(accentColor)
                 }
 
                 VStack(spacing: 6) {
-                    Image(systemName: "moon.zzz.fill")
+                    Image(systemName: mode.systemImage)
                         .font(.system(size: 40))
-                        .foregroundStyle(.green)
+                        .foregroundStyle(accentColor)
                         .symbolEffect(.pulse)
 
                     Text(formattedTime)
                         .font(.system(size: 62, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
 
-                    Text("Gute Nacht! Dein Systemwecker ist gestellt.")
+                    Text(mode == .powerNap ? "Kurze Pause! Dein Power-Nap-Wecker ist aktiv." : "Gute Nacht! Dein Schlaf-Wecker ist gestellt.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -157,7 +165,7 @@ struct ActiveAlarmHeroCard: View {
             .padding(22)
             .background(
                 LinearGradient(
-                    colors: [Color.green.opacity(0.24), Color.indigo.opacity(0.22)],
+                    colors: [accentColor.opacity(0.24), Color.indigo.opacity(0.22)],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 ),
@@ -165,7 +173,7 @@ struct ActiveAlarmHeroCard: View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 24)
-                    .stroke(Color.green.opacity(0.6), lineWidth: 1.5)
+                    .stroke(accentColor.opacity(0.6), lineWidth: 1.5)
             )
         }
     }

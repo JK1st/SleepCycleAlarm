@@ -20,6 +20,9 @@ final class SleepStore: ObservableObject {
     @Published var activeAlarmWakeTime: Date? {
         didSet { save() }
     }
+    @Published var activeAlarmMode: ActiveAlarmMode? {
+        didSet { save() }
+    }
 
     private let defaults: UserDefaults
     private let parametersKey = "sleep_parameters_v1"
@@ -27,6 +30,7 @@ final class SleepStore: ObservableObject {
     private let sessionsKey = "sleep_sessions_v1"
     private let activeAlarmIDKey = "active_alarm_id_v1"
     private let activeAlarmWakeTimeKey = "active_alarm_wake_time_v1"
+    private let activeAlarmModeKey = "active_alarm_mode_v1"
 
     init(userDefaults: UserDefaults? = UserDefaults(suiteName: SleepStore.appGroupID)) {
         self.defaults = userDefaults ?? .standard
@@ -70,6 +74,14 @@ final class SleepStore: ObservableObject {
             self.activeAlarmWakeTime = date > Date() ? date : nil
         } else {
             self.activeAlarmWakeTime = nil
+        }
+
+        if let modeRaw = defaults.string(forKey: activeAlarmModeKey),
+           let mode = ActiveAlarmMode(rawValue: modeRaw),
+           self.activeAlarmWakeTime != nil {
+            self.activeAlarmMode = mode
+        } else {
+            self.activeAlarmMode = nil
         }
     }
 
@@ -156,6 +168,7 @@ final class SleepStore: ObservableObject {
         )
         activeAlarmID = newID
         activeAlarmWakeTime = result.wakeTime
+        activeAlarmMode = .sleep
         return result
     }
 
@@ -163,11 +176,13 @@ final class SleepStore: ObservableObject {
     func syncActiveAlarmState() {
         guard let activeAlarmID else {
             activeAlarmWakeTime = nil
+            activeAlarmMode = nil
             return
         }
         if !NativeAlarmManager.isAlarmActive(id: activeAlarmID) {
             self.activeAlarmID = nil
             self.activeAlarmWakeTime = nil
+            self.activeAlarmMode = nil
         }
     }
 
@@ -181,6 +196,7 @@ final class SleepStore: ObservableObject {
                     if !alarms.contains(where: { $0.id == currentID }) {
                         self.activeAlarmID = nil
                         self.activeAlarmWakeTime = nil
+                        self.activeAlarmMode = nil
                     }
                 }
             }
@@ -199,6 +215,7 @@ final class SleepStore: ObservableObject {
         )
         activeAlarmID = newID
         activeAlarmWakeTime = wakeTime
+        activeAlarmMode = .powerNap
         return wakeTime
     }
 
@@ -215,6 +232,7 @@ final class SleepStore: ObservableObject {
         }
         activeAlarmID = nil
         activeAlarmWakeTime = nil
+        activeAlarmMode = nil
     }
 
     func resetAdaptiveParameters() {
@@ -241,6 +259,11 @@ final class SleepStore: ObservableObject {
             defaults.set(activeAlarmWakeTime.timeIntervalSince1970, forKey: activeAlarmWakeTimeKey)
         } else {
             defaults.removeObject(forKey: activeAlarmWakeTimeKey)
+        }
+        if let activeAlarmMode {
+            defaults.set(activeAlarmMode.rawValue, forKey: activeAlarmModeKey)
+        } else {
+            defaults.removeObject(forKey: activeAlarmModeKey)
         }
     }
 }

@@ -5,6 +5,7 @@ struct SleepEntry: TimelineEntry {
     let date: Date
     let prediction: SleepCalculationResult
     let activeAlarmWakeTime: Date?
+    let activeAlarmMode: ActiveAlarmMode?
 }
 
 struct SleepTimelineProvider: TimelineProvider {
@@ -13,7 +14,8 @@ struct SleepTimelineProvider: TimelineProvider {
         return SleepEntry(
             date: Date(),
             prediction: store.currentPrediction(),
-            activeAlarmWakeTime: store.activeAlarmWakeTime
+            activeAlarmWakeTime: store.activeAlarmWakeTime,
+            activeAlarmMode: store.activeAlarmMode
         )
     }
 
@@ -22,7 +24,8 @@ struct SleepTimelineProvider: TimelineProvider {
         completion(SleepEntry(
             date: Date(),
             prediction: store.currentPrediction(),
-            activeAlarmWakeTime: store.activeAlarmWakeTime
+            activeAlarmWakeTime: store.activeAlarmWakeTime,
+            activeAlarmMode: store.activeAlarmMode
         ))
     }
 
@@ -30,6 +33,7 @@ struct SleepTimelineProvider: TimelineProvider {
         let store = SleepStore()
         let now = Date()
         let activeWake = store.activeAlarmWakeTime.flatMap { $0 > now ? $0 : nil }
+        let activeMode = activeWake != nil ? (store.activeAlarmMode ?? .sleep) : nil
         var entries: [SleepEntry] = []
 
         // Refresh every 15 minutes over the next 3 hours so the displayed wake time stays accurate.
@@ -37,7 +41,12 @@ struct SleepTimelineProvider: TimelineProvider {
             let entryDate = Calendar.current.date(byAdding: .minute, value: offset, to: now) ?? now
             let prediction = store.currentPrediction(now: entryDate)
             let stillActive = activeWake.flatMap { $0 > entryDate ? $0 : nil }
-            entries.append(SleepEntry(date: entryDate, prediction: prediction, activeAlarmWakeTime: stillActive))
+            entries.append(SleepEntry(
+                date: entryDate,
+                prediction: prediction,
+                activeAlarmWakeTime: stillActive,
+                activeAlarmMode: stillActive != nil ? activeMode : nil
+            ))
         }
 
         let nextRefresh = Calendar.current.date(byAdding: .hour, value: 3, to: now) ?? now
@@ -91,12 +100,20 @@ struct SleepWidgetEntryView: View {
 
     // MARK: - Home Screen Widgets
 
+    private var activeMode: ActiveAlarmMode {
+        entry.activeAlarmMode ?? .sleep
+    }
+
+    private var activeAccent: Color {
+        activeMode == .powerNap ? .mint : .green
+    }
+
     private var smallView: some View {
         VStack(alignment: .leading, spacing: 6) {
             if let activeTime = activeTimeString {
-                Label("Aktiv", systemImage: "alarm.waves.left.and.right.fill")
+                Label(activeMode.shortLabel, systemImage: activeMode.systemImage)
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(.green)
+                    .foregroundStyle(activeAccent)
 
                 Spacer()
 
@@ -104,9 +121,9 @@ struct SleepWidgetEntryView: View {
                     .font(.system(size: 34, weight: .bold, design: .rounded))
                     .foregroundStyle(.white)
 
-                Text("Wecker gestellt")
+                Text("\(activeMode.shortLabel)-Wecker aktiv")
                     .font(.caption2)
-                    .foregroundStyle(.green.opacity(0.9))
+                    .foregroundStyle(activeAccent.opacity(0.9))
             } else {
                 Label("Wecker", systemImage: "moon.stars.fill")
                     .font(.caption.weight(.semibold))
@@ -134,15 +151,15 @@ struct SleepWidgetEntryView: View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
                 if let activeTime = activeTimeString {
-                    Label("Wecker aktiv", systemImage: "alarm.waves.left.and.right.fill")
+                    Label("\(activeMode.shortLabel) aktiv", systemImage: activeMode.systemImage)
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(.green)
+                        .foregroundStyle(activeAccent)
 
                     Text(activeTime)
                         .font(.system(size: 38, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
 
-                    Text("Gute Nacht!")
+                    Text(activeMode == .powerNap ? "Kurze Erholung!" : "Gute Nacht!")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else {
@@ -188,13 +205,13 @@ struct SleepWidgetEntryView: View {
 
     private var lockScreenRectangular: some View {
         HStack(spacing: 10) {
-            Image(systemName: activeTimeString != nil ? "alarm.waves.left.and.right.fill" : "moon.stars.fill")
+            Image(systemName: activeTimeString != nil ? activeMode.systemImage : "moon.stars.fill")
                 .font(.title2)
                 .widgetAccentable()
 
             VStack(alignment: .leading, spacing: 2) {
                 if let activeTime = activeTimeString {
-                    Text("WECKER AKTIV")
+                    Text(activeMode.badgeTitle)
                         .font(.caption2.weight(.bold))
                         .widgetAccentable()
                     Text("\(activeTime) Uhr")
@@ -214,7 +231,7 @@ struct SleepWidgetEntryView: View {
         ZStack {
             AccessoryWidgetBackground()
             VStack(spacing: 1) {
-                Image(systemName: activeTimeString != nil ? "alarm.fill" : "moon.fill")
+                Image(systemName: activeTimeString != nil ? activeMode.systemImage : "moon.fill")
                     .font(.caption)
                 Text(activeTimeString ?? entry.prediction.formattedWakeTime)
                     .font(.caption2.weight(.bold))
@@ -225,7 +242,7 @@ struct SleepWidgetEntryView: View {
 
     private var lockScreenInline: some View {
         if let activeTime = activeTimeString {
-            Label("Wecker aktiv: \(activeTime)", systemImage: "alarm.fill")
+            Label("\(activeMode.shortLabel): \(activeTime)", systemImage: activeMode.systemImage)
         } else {
             Label("Schlaf: \(entry.prediction.formattedWakeTime)", systemImage: "moon.stars.fill")
         }
